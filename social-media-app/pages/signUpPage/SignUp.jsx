@@ -32,7 +32,7 @@ function SignUp() {
       e.preventDefault();
       e.stopPropagation();
       form.classList.remove("was-validated");
-      setError("Email alreay exisit");
+      setError("Email already exist");
       form.re;
     } else if (form.checkValidity() === false) {
       e.preventDefault();

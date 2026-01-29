@@ -9,16 +9,13 @@ function ActiveFreinds() {
   const { t } = useTranslation();
 
   const friendUser = Allusers.filter((user) => user.id !== userCheckIn.userId);
-
-  console.log(friendUser, "friendUser");
-
   return (
     <div className="d-flex flex-column gap-3 activeFreiends">
-      <h3>{t("Active Friends")}</h3>
+      <h3>{t("Active Pepole")}</h3>
 
       {friendUser.length > 0 ? (
         <>
-          <p>{t("Your friends are active , say hi")}</p>
+          <p>{`${friendUser.length} ${t("people are active right now")}`}</p>
           <div className="d-flex align-items-center gap-3">
             {friendUser.map((friend) => (
               <Link
@@ -39,7 +36,7 @@ function ActiveFreinds() {
           </div>
         </>
       ) : (
-        <p>{t("You dont have any friends")}</p>
+        <p>{t("No one is online")}</p>
       )}
     </div>
   );

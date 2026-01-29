@@ -4,8 +4,6 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import { useLocation, useNavigate } from "react-router-dom";
-import navImage from "../src/assets/Nav.svg";
-import logoWeb from "../src/assets/logoWeb.jpg";
 import profileImage from "../src/assets/noProfileImage.png";
 import { UserContext } from "../context/User";
 import { useTranslation } from "react-i18next";
@@ -50,15 +48,15 @@ function Header() {
         <Container>
           {userCheckIn.length === 0 ? (
             <Navbar.Brand>
-              <img src={logoWeb} alt="" className="img-fluid" />
+              <div className="Logo">T</div>
             </Navbar.Brand>
           ) : (
             <Navbar.Brand href="/">
-              <img src={logoWeb} alt="" className="img-fluid" />
+              <div className="Logo">T</div>
             </Navbar.Brand>
           )}
 
-          <ul className="justify-content-end w-100 gap-3 d-flex">
+          <ul className="justify-content-end w-100 gap-3 d-flex mb-0">
             <Nav.Link className="LinkHeader" onClick={changeLang}>
               <i className="fa-solid fa-earth-americas"></i>
             </Nav.Link>
@@ -76,7 +74,7 @@ function Header() {
             </Nav.Link>
             {userCheckIn.length === 0 ? (
               <>
-                {currentPath !== "/logIn" ? (
+                {currentPath !== "/logIn" && currentPath !== "/" ? (
                   <Nav.Link href="/logIn" className="btn-white">
                     {t("Log in")}
                   </Nav.Link>
@@ -110,13 +108,25 @@ function Header() {
                   id="basic-nav-dropdown"
                   className="LinkHeader"
                 >
-                  <NavDropdown.Item href={`/profile/${userCheckIn.id}`}>
-                    <i className="fa-solid fa-user "></i>
-                    {t("My Account")}
+                  <NavDropdown.Item
+                    href={`/profile/${userCheckIn.id}`}
+                    className="d-flex align-items-start gap-2"
+                  >
+                    <img
+                      src={userText.file ? userText.file : profileImage}
+                      alt="profile"
+                      width="20"
+                      height="20"
+                      className="rounded-circle"
+                    />
+                    <h5>{userCheckIn.firstName}</h5>
                   </NavDropdown.Item>
-                  <NavDropdown.Item onClick={logout}>
+                  <NavDropdown.Item
+                    onClick={logout}
+                    className="d-flex align-items-start gap-2"
+                  >
                     <i className="fa-solid fa-arrow-right-from-bracket"></i>
-                    {t("Log Out")}
+                    <h5> {t("Log Out")}</h5>
                   </NavDropdown.Item>
                 </NavDropdown>
               </>

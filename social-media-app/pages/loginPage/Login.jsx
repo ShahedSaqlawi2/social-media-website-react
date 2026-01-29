@@ -25,6 +25,7 @@ function Login() {
         setUserCheckIn({ ...checkUser, userId: checkUser.id });
       } else {
         setValidated(true);
+        form.classList.remove("was-validated");
         setError("Email or password not correct");
       }
     }

@@ -9,7 +9,7 @@ function CenterSide() {
 
   return (
     <>
-      <Col lg={6} md={8}>
+      <Col lg={6} className="order-md-1 order-2">
         <div className="d-flex flex-column gap-3">
           <Post />
           <PostPage userPost={userPost} />

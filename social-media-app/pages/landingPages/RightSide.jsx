@@ -11,7 +11,7 @@ function RightSide() {
 
   return (
     <>
-      <Col lg={3}>
+      <Col lg={3} className="order-md-2 order-1">
         <div className="fixedCard">
           <div className="card postCard d-flex flex-column gap-2 align-items-start">
             <h3>{t("Intro")}</h3>

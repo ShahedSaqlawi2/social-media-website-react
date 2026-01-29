@@ -27,6 +27,7 @@ function EditProfile() {
     phoneNumber: "",
     bio: "",
     file: null,
+    birthday: "",
   });
   const EditProfile = (e) => {
     e.preventDefault();
@@ -35,7 +36,6 @@ function EditProfile() {
         user.id === userId ? { ...user, ...userUpdate } : user
       )
     );
-    console.log(Allusers, "Allusers");
     toast.success(t("your Account was updated successfully"), {
       position: "top-center",
     });
@@ -116,6 +116,20 @@ function EditProfile() {
                   </Form.Group>
                   <Form.Group className="inp">
                     <Form.Control
+                      type="date"
+                      value={userUpdate.birthday}
+                      className={userUpdate.birthday ? "filled" : ""}
+                      onChange={(e) =>
+                        SetUserUpdate((prev) => ({
+                          ...prev,
+                          birthday: e.target.value,
+                        }))
+                      }
+                    />
+                  </Form.Group>
+
+                  <Form.Group className="inp">
+                    <Form.Control
                       required
                       type="tel"
                       pattern="^(?:\+962|0)7[789]\d{7}$"
@@ -165,46 +179,31 @@ function EditProfile() {
                     />
                     <Form.Label>{t("Profile Bio")}*</Form.Label>
                   </Form.Group>
-                  <div className="d-flex flex-column gap-3">
-                    <label htmlFor="">{t("profile Image")}</label>
-                    <img
-                      src={userUpdate.file ? userUpdate.file : profileImage}
-                      alt=""
-                      className="img-fluid"
-                    />
-                  </div>
-
-                  {/* {preview && (
-                    <>
-                      <p>new image</p>
-                      <div className="mt-2">
-                        <img
-                          src={preview}
-                          alt="Preview"
-                          style={{
-                            maxWidth: "100%",
-                            maxHeight: "100px",
-                            borderRadius: "8px",
-                          }}
+                  <div className="d-flex align-items-center gap-3">
+                    <div className="d-flex flex-column gap-3">
+                      <label htmlFor="">{t("profile Image")}</label>
+                      <label
+                        htmlFor="file"
+                        className="uploadImage  d-flex align-items-center gap-2"
+                      >
+                        <i className="fa-regular fa-image"></i>
+                        <span>{t("Gallary")}</span>
+                        <input
+                          type="file"
+                          id="file"
+                          onChange={(e) =>
+                            handleFileChange(e, SetUserUpdate, setPreview1)
+                          }
                         />
-                      </div>
-                    </>
-                  )} */}
-                  <div className="justify-content-between align-items-center d-flex">
-                    <label
-                      htmlFor="file"
-                      className="uploadImage  d-flex align-items-center gap-2"
-                    >
-                      <i className="fa-regular fa-image"></i>
-                      <span>{t("Gallary")}</span>
-                      <input
-                        type="file"
-                        id="file"
-                        onChange={(e) =>
-                          handleFileChange(e, SetUserUpdate, setPreview1)
-                        }
+                      </label>
+                    </div>
+                    <div className="profileImageUpdate">
+                      <img
+                        src={userUpdate.file ? userUpdate.file : profileImage}
+                        alt=""
+                        className="img-fluid"
                       />
-                    </label>
+                    </div>
                   </div>
                   <div className="justify-content-center d-flex">
                     <Button type="submit" className="btnPurble">
