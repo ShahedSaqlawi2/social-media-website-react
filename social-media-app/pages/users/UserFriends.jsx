@@ -14,7 +14,7 @@ function UserFriends() {
   const navigate = useNavigate();
   useEffect(() => {
     setSearchData(friendUser);
-  }, [friendUser]);
+  }, []);
 
   const handleSearch = (e) => {
     const value = e.target.value;
