@@ -1,7 +1,7 @@
 {
   "Active Friends": "أصدقاء نشيطون",
   "Create Post": "إنشاء منشور",
-  "Whats in your mind?": "ما الذي يدور في ذهنك?",
+  "Whats in your mind": "ما الذي يدور في ذهنك",
   "My Account": "حسابي",
   "Enter your first name": "أدخل اسمك الأول",
   "First name is required": "الاسم الأول مطلوب",
@@ -20,6 +20,9 @@
   "Don't have an account?": "ليس لديك حساب؟",
   "Log Out": "تسجيل الخروج",
   "Friends": "أصدقاء",
+  "people are active right now": "شخص نشط الآن",
+  "All People": "جميع الاشخاص",
+  "No one is online": "لا يوجد أحد متصل حالياً",
   "Posts": "منشورات",
   "Enter your Phone Number": "أدخل رقم الهاتف",
   "Edit Profile": "تعديل الملف الشخصي",
@@ -56,5 +59,9 @@
   "Edit Post": "تعديل المنشور",
   "Post image": "صورة المنشور",
   "Post Text": "نص المنشور",
-  "you can't change the image": "لا يمكنك تغيير الصورة"
+  "you can't change the image": "لا يمكنك تغيير الصورة",
+  "You dont have friends": "ليس لديك أصدقاء",
+  "No birthdays today": "لا توجد أعياد ميلاد اليوم",
+  "reactions": "تفاعل",
+  "Email already exist": "البريد الإلكتروني موجود بالفعل"
 }

@@ -1,10 +1,11 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-
+import { UserContext } from "./User";
 export const PostContext = createContext();
 
 export const PostProvider = ({ children }) => {
+  const { userCheckIn } = useContext(UserContext);
   const { t } = useTranslation();
 
   const [userPost, setUserPost] = useState(() => {
@@ -38,21 +39,50 @@ export const PostProvider = ({ children }) => {
   }, [savePostItem]);
 
   const SavePost = (post) => {
-    setSavePostItem((prev) => {
-      const isSaved = prev.some((p) => p.id === post.id);
-      if (!isSaved) {
+    const savedPost = savePostItem.find((p) => p.id === post.id);
+
+    if (savedPost) {
+      const userHasSaved = savedPost.savedBy?.includes(userCheckIn.userId);
+
+      if (userHasSaved) {
+        toast.success(t("post removed from saved"), { position: "top-center" });
+        setSavePostItem((prev) =>
+          prev.map((p) =>
+            p.id === post.id
+              ? {
+                  ...p,
+                  savedBy: p.savedBy.filter((id) => id !== userCheckIn.userId),
+                }
+              : p
+          )
+        );
+      } else {
         toast.success(t("your post saved successfully"), {
           position: "top-center",
         });
-        return [...prev, post];
+        setSavePostItem((prev) =>
+          prev.map((p) =>
+            p.id === post.id
+              ? {
+                  ...p,
+                  savedBy: [...(p.savedBy || []), userCheckIn.userId],
+                }
+              : p
+          )
+        );
       }
-
-      toast.success(t("post removed from saved"), {
+    } else {
+      toast.success(t("your post saved successfully"), {
         position: "top-center",
       });
-
-      return prev.filter((p) => p.id !== post.id);
-    });
+      setSavePostItem((prev) => [
+        ...prev,
+        {
+          ...post,
+          savedBy: [userCheckIn.userId],
+        },
+      ]);
+    }
   };
 
   return (

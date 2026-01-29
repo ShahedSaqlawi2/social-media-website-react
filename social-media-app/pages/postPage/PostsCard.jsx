@@ -16,8 +16,11 @@ function PostsCard({ userPost }) {
   const { deletePost, SavePost, setUserPost, savePostItem } =
     useContext(PostContext);
   const { t } = useTranslation();
-  const isSaved = savePostItem.some((post) => post.id === userPost.id);
   const [show, setShow] = useState(false);
+  const isSaved = savePostItem.some(
+    (post) =>
+      post.id === userPost.id && post.savedBy?.includes(userCheckIn?.userId)
+  );
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -40,7 +43,28 @@ function PostsCard({ userPost }) {
     console.log(postUpdate, "postUpdate");
     setShow(false);
   };
+  const postReaction = (postId, type) => {
+    setUserPost((prev) =>
+      prev.map((post) => {
+        if (post.id !== postId) return post;
+        const users = post.reaction?.[type] || [];
+        const hasReacted = users.includes(userCheckIn.userId);
 
+        return {
+          ...post,
+          reaction: {
+            ...post.reaction,
+            [type]: hasReacted
+              ? users.filter((id) => id !== userCheckIn.userId)
+              : [...users, userCheckIn.userId],
+          },
+        };
+      })
+    );
+  };
+
+  const allReaction =
+    userPost.reaction.love.length + userPost.reaction.like.length;
   return (
     <>
       <Modal show={show} onHide={handleClose} centered>
@@ -48,7 +72,10 @@ function PostsCard({ userPost }) {
           <Modal.Title>{t("Edit Post")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Form className="d-flex flex-column gap-3" onSubmit={EditPost}>
+          <Form
+            className="d-flex flex-column gap-3 align-items-start"
+            onSubmit={EditPost}
+          >
             <Form.Group className="inp">
               <Form.Control
                 type="text"
@@ -68,7 +95,10 @@ function PostsCard({ userPost }) {
               <span>{t("you can't change the image")}</span>
               <img src={userPost.file} className="img-fluid" />
             </div>
-            <Button type="submit" className="btnPurble">
+            <Button
+              type="submit"
+              className={`btnPurble  ${postUpdate.text ? "" : "dispeled"}`}
+            >
               {t("Save")}
             </Button>
           </Form>
@@ -80,13 +110,16 @@ function PostsCard({ userPost }) {
           <div className="card postCard d-flex flex-column gap-3">
             <div className="d-flex justify-content-between">
               <div className="d-flex align-items-start gap-3">
-                <div className="profileImage">
+                <Link
+                  to={`/profile/${userPost.userId}`}
+                  className="profileImage"
+                >
                   <img
                     src={userPost.user.file ? userPost.user.file : profileImage}
                     alt=""
                     className="img-fluid"
                   />
-                </div>
+                </Link>
                 <div className="d-flex flex-column gap-1 userData">
                   <Link to={`/profile/${userPost.userId}`}>
                     <p>
@@ -150,13 +183,34 @@ function PostsCard({ userPost }) {
                 <img src={userPost.file} alt="" className="img-fluid" />
               </div>
             </div>
+
             <div className="reaction d-flex align-items-center justify-content-between">
               <div className="d-flex align-items-center gap-3">
-                <i className="fa-regular fa-thumbs-up"></i>
-                <i className="fa-regular fa-heart"></i>
-                <i className="fa-regular fa-comment"></i>
+                <i
+                  className={`${
+                    userPost.reaction.like.includes(userCheckIn.userId)
+                      ? "fa-solid fa-thumbs-up reacted "
+                      : "fa-regular fa-thumbs-up "
+                  }`}
+                  onClick={() => postReaction(userPost.id, "like")}
+                ></i>
+
+                <div className="d-flex gap-1 align-items-center">
+                  <i
+                    className={` ${
+                      userPost.reaction.love.includes(userCheckIn.userId)
+                        ? "fa-solid fa-heart reacted "
+                        : "fa-regular fa-heart "
+                    }`}
+                    onClick={() => postReaction(userPost.id, "love")}
+                  ></i>
+                </div>
               </div>
-              <i className="fa-solid fa-share"></i>
+
+              <span>
+                {" "}
+                {allReaction} {t("reactions")}
+              </span>
             </div>
           </div>
         ) : (

@@ -41,7 +41,7 @@ function UserFriends() {
             <i className="fa-solid fa-users"></i>
           </div>
           <h3>
-            {t("Your friends")}- ({searchData.length})
+            {t("All People")}- ({searchData.length})
           </h3>
         </div>
         <form className="d-flex align-items-center position-relative searchFreinds">
@@ -74,10 +74,6 @@ function UserFriends() {
                       />
                     </div>
                     <p>{user.firstName}</p>
-                  </div>
-
-                  <div className="chatFriend">
-                    <i className="fa-solid fa-message"></i>
                   </div>
                 </div>
               ))}

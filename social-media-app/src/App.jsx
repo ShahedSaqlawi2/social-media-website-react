@@ -12,18 +12,25 @@ import "../style/App.css";
 import "../style/index.css";
 import EditProfile from "../pages/users/EditProfile";
 import SavePost from "../pages/users/SavePost";
+import { useContext } from "react";
+import { UserContext } from "../context/User";
 
 function App() {
+  const { Allusers } = useContext(UserContext);
   return (
     <>
       <Header />
 
       <Routes>
+        <Route
+          path="/"
+          element={Allusers.length === 0 ? <Login /> : <LandingPage />}
+        />
         <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/signUp" element={<SignUp />} />
         <Route path="/profile/:id" element={<Profile />} />
         <Route path="/Edit/:id" element={<EditProfile />} />
-        <Route path="/logIn" element={<Login />} />
         <Route path="/savePost" element={<SavePost />} />
         <Route path="*" element={<Error />} />
       </Routes>
